@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+output/
+datasets/**/*.zip
+datasets/**/val2017/
+datasets/**/train2017/
+datasets/**/annotations/
+datasets/**/val_images/
+.vscode/
+.idea/
+.DS_Store

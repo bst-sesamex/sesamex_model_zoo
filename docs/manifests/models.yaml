@@ -1,0 +1,98 @@
+branch: bstnnx-8.3.1
+models:
+  - sample: samples/embodied/pipertts
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-pipertts
+  - sample: samples/embodied/sensevoice
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-sensevoice
+  - sample: samples/embodied/smolvla
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-smolvla
+  - sample: samples/robotics/act
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-act
+  - sample: samples/robotics/locomotion-np3o
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-locomotion-np3o
+  - sample: samples/vision/bevdet
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-bevdet
+  - sample: samples/vision/bevformer
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-bevformer
+  - sample: samples/vision/condlanenet
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-condlanenet
+  - sample: samples/vision/depth_anything_v2
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-depth_anything_v2
+  - sample: samples/vision/dinov3
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-dinov3
+  - sample: samples/vision/edgenext
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-edgenext
+  - sample: samples/vision/edgesam
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-edgesam
+  - sample: samples/vision/fastbev
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-fastbev
+  - sample: samples/vision/faster_rcnn
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-faster_rcnn
+  - sample: samples/vision/fastvit
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-fastvit
+  - sample: samples/vision/fcos
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-fcos
+  - sample: samples/vision/flashocc
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-flashocc
+  - sample: samples/vision/googlenet
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-googlenet
+  - sample: samples/vision/hgnetv2
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-hgnetv2
+  - sample: samples/vision/landmark
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-landmark
+  - sample: samples/vision/lightglue
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-lightglue
+  - sample: samples/vision/maptrv2
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-maptrv2
+  - sample: samples/vision/mobilenetv1
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-mobilenetv1
+  - sample: samples/vision/mobilenetv2
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-mobilenetv2
+  - sample: samples/vision/mobilenetv3
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-mobilenetv3
+  - sample: samples/vision/mobilenetv4
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-mobilenetv4
+  - sample: samples/vision/openstereo2
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-openstereo2
+  - sample: samples/vision/pointpillars
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-pointpillars
+  - sample: samples/vision/reid
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-reid
+  - sample: samples/vision/repghost
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-repghost
+  - sample: samples/vision/repvit
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-repvit
+  - sample: samples/vision/resnet
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-resnet
+  - sample: samples/vision/resnext
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-resnext
+  - sample: samples/vision/rtdetr
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-rtdetr
+  - sample: samples/vision/stdc
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-stdc
+  - sample: samples/vision/superglue
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-superglue
+  - sample: samples/vision/superpoint
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-superpoint
+  - sample: samples/vision/unet_seg
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-unet_seg
+  - sample: samples/vision/vit
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-vit
+  - sample: samples/vision/yolo11
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-yolo11
+  - sample: samples/vision/yolo26
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-yolo26
+  - sample: samples/vision/yolov10
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov10
+  - sample: samples/vision/yolov12
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov12
+  - sample: samples/vision/yolov13
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov13
+  - sample: samples/vision/yolov5
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov5
+  - sample: samples/vision/yolov8
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov8
+  - sample: samples/vision/yolov8_bst_modified
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov8_bst_modified
+  - sample: samples/vision/yolov9
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov9
