@@ -2,9 +2,11 @@
 
 # SesameX Model Zoo
 
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
+
 **版本** [VERSION](./VERSION) · **变更记录** [CHANGELOG.md](./CHANGELOG.md)
 
-SesameX Model Zoo 面向黑芝麻智能 NX-5000 和 NX-3000 平台，提供视觉、机器人控制、语音与多模态模型的部署示例。
+SesameX Model Zoo 提供视觉、机器人控制、语音与多模态模型的部署示例。
 每个模型系列由独立的 GitHub 仓库维护，包含模型转换说明、预编译模型、推理示例和评测报告。
 
 ```text
@@ -15,8 +17,8 @@ SesameX Model Zoo 面向黑芝麻智能 NX-5000 和 NX-3000 平台，提供视�
 
 | 平台 | 说明 |
 |---|---|
-| NX-5000（C1200 芯片） | NX-5，Aura 开发板。模型包位于各模型仓库的 `model/c1200/`。 |
-| NX-3000（A1000 芯片） | NX-3，Kalos 开发板。模型包位于各模型仓库的 `model/a1000/`。 |
+| NX-5000-D016-M | 模型包位于各模型仓库的 `model/c1200/`。 |
+| NX-3000-D008-M | 模型包位于各模型仓库的 `model/a1000/`。 |
 
 ## 仓库结构
 
@@ -29,7 +31,7 @@ sesamex-model-zoo/
 ├── utils/tools/           # 环境配置与模型索引生成工具
 ├── datasets/              # 数据集准备说明与脚本
 ├── docs/                  # 发布说明、模型清单与评测数据
-├── pybsnn/                # NX-3 和 NX-5 各自的 Python 安装包
+├── pybsnn/                # NX-3000-D008-M 和 NX-5000-D016-M 各自的 Python 安装包
 └── init_env.sh            # 板端 PyBSNN 安装脚本
 ```
 
@@ -44,7 +46,7 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 
 ### 视觉类
 
-| 模型 | Sample | 任务 | 输入 (H×W) | NX-5000 FPS | NX-3000 FPS |
+| 模型 | Sample | 任务 | 输入 (H×W) | NX-5000-D016-M (FPS) | NX-3000-D008-M (FPS) |
 |---|---|---|---|---:|---:|
 | faster_rcnn_R_50_C4_1x | [faster_rcnn](./samples/vision/faster_rcnn) | 目标检测 | 640×640 | 63.60 | 39.57 |
 | faster_rcnn_R_50_C4_3x | [faster_rcnn](./samples/vision/faster_rcnn) | 目标检测 | 640×640 | 63.83 | 39.87 |
@@ -250,14 +252,14 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 
 ### 机器人控制
 
-| 模型 | Sample | 任务 | 输入 (H×W) | NX-5000 | NX-3000 |
+| 模型 | Sample | 任务 | 输入 (H×W) | NX-5000-D016-M | NX-3000-D008-M |
 |---|---|---|---|---:|---:|
 | act-aloha-sim-transfer-cube-policy | [act](./samples/robotics/act) | 具身/运控策略 | 480×640 + 14D | 21.62 次/秒 | 24.84 次/秒 |
 | np3o-go2-policy | [locomotion-np3o](./samples/robotics/locomotion-np3o) | 具身/运控策略 | 1×225×1×1 | 2425.65 次/秒 | 2055.67 次/秒 |
 
 ### 语音与多模态
 
-| 模型 | Sample | 任务 | 输入 (H×W) | NX-5000 | NX-3000 |
+| 模型 | Sample | 任务 | 输入 (H×W) | NX-5000-D016-M | NX-3000-D008-M |
 |---|---|---|---|---:|---:|
 | sensevoice-small | [sensevoice](./samples/embodied/sensevoice) | 语音识别（编码器） | 1×560×1×100 | 11.77 次/秒 | 7.85 次/秒 |
 | en_US-lessac-medium | [pipertts](./samples/embodied/pipertts) | 语音合成（声码器） | 1×192×1×4 | 220.60 次/秒 | 183.13 次/秒 |
@@ -280,7 +282,7 @@ git lfs install
 git clone --branch bstnnx-8.3.1 https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov8.git ../sesamex-nx3-nx5-yolov8
 ```
 
-将总仓和模型仓库完整复制到目标板同一父目录下，保留文件执行权限。在板端总仓根目录执行以下命令。NX-5000 使用 `c1200`，NX-3000 使用 `a1000`。Python 示例通过 `PYTHONPATH` 加载总仓中的 `pybsnn_paths.py`。
+将总仓和模型仓库完整复制到目标板同一父目录下，保留文件执行权限。在板端总仓根目录执行以下命令。NX-5000-D016-M 使用 `c1200`，NX-3000-D008-M 使用 `a1000`。Python 示例通过 `PYTHONPATH` 加载总仓中的 `pybsnn_paths.py`。
 
 ```bash
 CHIP=c1200

@@ -2,10 +2,12 @@ English | [简体中文](./README_cn.md)
 
 # SesameX Model Zoo
 
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
+
 **Version** [VERSION](./VERSION) · **Changelog** [CHANGELOG.md](./CHANGELOG.md)
 
-SesameX Model Zoo provides deployment examples for vision, robotics, speech and multimodal models
-on Black Sesame NX-5000 and NX-3000 platforms. Each model family has a dedicated GitHub repository
+SesameX Model Zoo provides deployment examples for vision, robotics, speech and multimodal models.
+Each model family has a dedicated GitHub repository
 with conversion instructions, compiled models, inference examples and evaluation reports.
 
 ```text
@@ -16,8 +18,8 @@ Select a model → Open its Sample → Clone the model repository → Run infere
 
 | Platform | Notes |
 |---|---|
-| NX-5000 (C1200 chip) | NX-5, Aura board. Find compiled packages under `model/c1200/` in the model repository. |
-| NX-3000 (A1000 chip) | NX-3, Kalos board. Find compiled packages under `model/a1000/` in the model repository. |
+| NX-5000-D016-M | Find compiled packages under `model/c1200/` in the model repository. |
+| NX-3000-D008-M | Find compiled packages under `model/a1000/` in the model repository. |
 
 ## Repository layout
 
@@ -30,7 +32,7 @@ sesamex-model-zoo/
 ├── utils/tools/           # Environment setup and model indexing
 ├── datasets/              # Dataset instructions and preparation scripts
 ├── docs/                  # Release guide, model catalog and benchmark data
-├── pybsnn/                # Separate NX-3 and NX-5 Python wheels
+├── pybsnn/                # Separate NX-3000-D008-M and NX-5000-D016-M Python wheels
 └── init_env.sh            # On-board PyBSNN installer
 ```
 
@@ -46,7 +48,7 @@ Browse 210 variants across 48 model families. Select a Sample for an introductio
 
 ### Vision
 
-| Model | Sample | Task | Input (H×W) | NX-5000 FPS | NX-3000 FPS |
+| Model | Sample | Task | Input (H×W) | NX-5000-D016-M (FPS) | NX-3000-D008-M (FPS) |
 |---|---|---|---|---:|---:|
 | faster_rcnn_R_50_C4_1x | [faster_rcnn](./samples/vision/faster_rcnn) | Object detection | 640×640 | 63.60 | 39.57 |
 | faster_rcnn_R_50_C4_3x | [faster_rcnn](./samples/vision/faster_rcnn) | Object detection | 640×640 | 63.83 | 39.87 |
@@ -252,14 +254,14 @@ Browse 210 variants across 48 model families. Select a Sample for an introductio
 
 ### Robotics
 
-| Model | Sample | Task | Input (H×W) | NX-5000 | NX-3000 |
+| Model | Sample | Task | Input (H×W) | NX-5000-D016-M | NX-3000-D008-M |
 |---|---|---|---|---:|---:|
 | act-aloha-sim-transfer-cube-policy | [act](./samples/robotics/act) | Robotic policy | 480×640 + 14D | 21.62 calls/s | 24.84 calls/s |
 | np3o-go2-policy | [locomotion-np3o](./samples/robotics/locomotion-np3o) | Robotic policy | 1×225×1×1 | 2425.65 calls/s | 2055.67 calls/s |
 
 ### Speech and multimodal models
 
-| Model | Sample | Task | Input (H×W) | NX-5000 | NX-3000 |
+| Model | Sample | Task | Input (H×W) | NX-5000-D016-M | NX-3000-D008-M |
 |---|---|---|---|---:|---:|
 | sensevoice-small | [sensevoice](./samples/embodied/sensevoice) | Speech recognition (encoder) | 1×560×1×100 | 11.77 calls/s | 7.85 calls/s |
 | en_US-lessac-medium | [pipertts](./samples/embodied/pipertts) | Text-to-speech (vocoder) | 1×192×1×4 | 220.60 calls/s | 183.13 calls/s |
@@ -282,7 +284,7 @@ git lfs install
 git clone --branch bstnnx-8.3.1 https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov8.git ../sesamex-nx3-nx5-yolov8
 ```
 
-Copy both repositories to the same parent directory on the board, preserving executable permissions. Start in the Model Zoo root on the board. Use `c1200` for NX-5000 or `a1000` for NX-3000. The Python demo loads `pybsnn_paths.py` from the Model Zoo via `PYTHONPATH`.
+Copy both repositories to the same parent directory on the board, preserving executable permissions. Start in the Model Zoo root on the board. Use `c1200` for NX-5000-D016-M or `a1000` for NX-3000-D008-M. The Python demo loads `pybsnn_paths.py` from the Model Zoo via `PYTHONPATH`.
 
 ```bash
 CHIP=c1200

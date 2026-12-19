@@ -14,6 +14,9 @@ PREFIX = "sesamex-nx3-nx5-"
 BRANCH = "bstnnx-8.3.1"
 ORG = "bst-sesamex"
 PAGES = ("README.md", "README_cn.md")
+NX3 = "NX-3000-D008-M"
+NX5 = "NX-5000-D016-M"
+RATE_UNITS = {"FPS": "FPS", "calls/s": "次/秒", "sets/s": "组/秒"}
 TASKS = [
     "目标检测", "旋转框检测", "图像分类", "实例分割", "语义分割", "交互式分割", "姿态估计", "人脸关键点",
     "深度估计", "立体匹配", "视觉特征提取", "局部特征提取", "特征匹配", "行人重识别", "车道线检测",
@@ -49,10 +52,19 @@ def git(repo, *args):
 
 def table(page):
     lines = page.read_text(encoding="utf-8").splitlines()
-    headers = [i for i, line in enumerate(lines) if line.startswith("|") and
-               re.search(r"NX-3.*A1000.*(?:equivalent|折算).*NX-5.*C1200", line)]
-    require(len(headers) == 1, f"{page}: expected one NX-3 / NX-5 benchmark table")
-    i = headers[0]
+    headers = []
+    for i, line in enumerate(lines):
+        if not line.startswith("|"):
+            continue
+        columns = [v.strip() for v in line.strip("|").split("|")]
+        for unit, translated in RATE_UNITS.items():
+            label = translated if page.name == PAGES[1] else unit
+            if len(columns) == 4:
+                label = "ms / " + label
+            if columns[-2:] == [f"{NX3} ({label})", f"{NX5} ({label})"]:
+                headers.append((i, unit))
+    require(len(headers) == 1, f"{page}: expected one {NX3} / {NX5} benchmark table")
+    i, unit = headers[0]
     rows = {}
     for number, line in enumerate(lines[i + 2:], i + 3):
         if not line.startswith("|"):
@@ -61,7 +73,7 @@ def table(page):
         require(len(cells) in (4, 6) and cells[0] not in rows, f"{page}:{number}: invalid row")
         rows[cells[0]] = (number, cells)
     require(rows, f"{page}: empty table")
-    return lines[i], rows
+    return unit, rows
 
 
 def field(pattern, text, source):
@@ -127,10 +139,10 @@ def collect(repo, reports):
     require(git(repo, "branch", "--show-current") == BRANCH, f"{repo}: check branch")
     require(not git(repo, "status", "--porcelain", "--", *PAGES, "benchmarks"), f"{repo}: uncommitted sources")
     commit = git(repo, "rev-parse", "HEAD")
-    header, en_rows = table(repo / PAGES[0])
-    _, cn_rows = table(repo / PAGES[1])
+    unit, en_rows = table(repo / PAGES[0])
+    cn_unit, cn_rows = table(repo / PAGES[1])
+    require(unit == cn_unit, f"{repo}: rate units differ by language")
     require(en_rows.keys() == cn_rows.keys(), f"{repo}: model list differs by language")
-    unit = field(r"equivalent (FPS|calls/s|sets/s)", header, repo)
     for model, (line, en) in en_rows.items():
         _, cn = cn_rows[model]
         require(en[-2:] == cn[-2:] and en[2:-3] == cn[2:-3], f"{repo}/{model}: bilingual mismatch")
@@ -201,8 +213,8 @@ def render(rows, samples, cn):
         if not group:
             continue
         vision = category == "vision"
-        suffix = " FPS" if vision else ""
-        header = labels + ["NX-5000" + suffix, "NX-3000" + suffix]
+        suffix = " (FPS)" if vision else ""
+        header = labels + [NX5 + suffix, NX3 + suffix]
         lines += ["", "### " + title, "", "| " + " | ".join(header) + " |", "|---|---|---|---|---:|---:|"]
         for r in group:
             family = r["family"]
