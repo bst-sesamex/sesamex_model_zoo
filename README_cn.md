@@ -42,7 +42,7 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 
 <!-- index:start -->
 
-共 48 个模型系列、210 个模型规格。点击 Sample 查看简介并进入对应的 GitHub 仓库。
+共 48 个模型系列、208 个模型规格。点击 Sample 查看简介并进入对应的 GitHub 仓库。
 
 ### 视觉类
 
@@ -109,13 +109,13 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 | edgenext_small | [edgenext](./samples/vision/edgenext) | 图像分类 | 256×256 | 30.17 | 20.98 |
 | edgenext_x_small | [edgenext](./samples/vision/edgenext) | 图像分类 | 256×256 | 35.04 | 23.76 |
 | edgenext_xx_small | [edgenext](./samples/vision/edgenext) | 图像分类 | 256×256 | 44.55 | 29.42 |
-| fastvit_ma36 | [fastvit](./samples/vision/fastvit) | 图像分类 | 256×256 | 52.95 | 33.27 |
-| fastvit_s12 | [fastvit](./samples/vision/fastvit) | 图像分类 | 256×256 | 183.95 | 96.35 |
-| fastvit_sa12 | [fastvit](./samples/vision/fastvit) | 图像分类 | 256×256 | 145.14 | 82.25 |
-| fastvit_sa24 | [fastvit](./samples/vision/fastvit) | 图像分类 | 256×256 | 89.48 | 55.16 |
-| fastvit_sa36 | [fastvit](./samples/vision/fastvit) | 图像分类 | 256×256 | 64.70 | 41.51 |
-| fastvit_t8 | [fastvit](./samples/vision/fastvit) | 图像分类 | 256×256 | 252.62 | 120.90 |
-| fastvit_t12 | [fastvit](./samples/vision/fastvit) | 图像分类 | 256×256 | 204.80 | 103.34 |
+| fastvit_ma36 | [fastvit](./samples/vision/fastvit) | 图像分类（精度待优化） | 256×256 | 52.95 | 33.27 |
+| fastvit_s12 | [fastvit](./samples/vision/fastvit) | 图像分类（精度待优化） | 256×256 | 183.95 | 96.35 |
+| fastvit_sa12 | [fastvit](./samples/vision/fastvit) | 图像分类（精度待优化） | 256×256 | 145.14 | 82.25 |
+| fastvit_sa24 | [fastvit](./samples/vision/fastvit) | 图像分类（精度待优化） | 256×256 | 89.48 | 55.16 |
+| fastvit_sa36 | [fastvit](./samples/vision/fastvit) | 图像分类（精度待优化） | 256×256 | 64.70 | 41.51 |
+| fastvit_t8 | [fastvit](./samples/vision/fastvit) | 图像分类（精度待优化） | 256×256 | 252.62 | 120.90 |
+| fastvit_t12 | [fastvit](./samples/vision/fastvit) | 图像分类（精度待优化） | 256×256 | 204.80 | 103.34 |
 | googlenet | [googlenet](./samples/vision/googlenet) | 图像分类 | 224×224 | 777.86 | 651.53 |
 | hgnetv2-b0-cls | [hgnetv2](./samples/vision/hgnetv2) | 图像分类 | 224×224 | 627.68 | 318.43 |
 | hgnetv2-b1-cls | [hgnetv2](./samples/vision/hgnetv2) | 图像分类 | 224×224 | 577.15 | 314.02 |
@@ -235,8 +235,6 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 | condlanenet-resnet34-lane | [condlanenet](./samples/vision/condlanenet) | 车道线检测 | 320×800 | 157.29 | 82.14 |
 | condlanenet-resnet101-lane | [condlanenet](./samples/vision/condlanenet) | 车道线检测 | 320×800 | 43.58 | 28.17 |
 | bevdet_r50 | [bevdet](./samples/vision/bevdet) | 多相机 3D 检测 | 256×704 | 42.12 | 22.87 |
-| bevformer_base | [bevformer](./samples/vision/bevformer) | 多相机 3D 检测 | 480×800 | 7.19 | 4.94 |
-| bevformer_small | [bevformer](./samples/vision/bevformer) | 多相机 3D 检测 | 480×800 | 7.25 | 4.98 |
 | bevformer_tiny | [bevformer](./samples/vision/bevformer) | 多相机 3D 检测 | 480×800 | 6.87 | 5.39 |
 | fastbev_m0 | [fastbev](./samples/vision/fastbev) | 多相机 3D 检测 | 256×704 | 74.14 | 34.49 |
 | fastbev_m1 | [fastbev](./samples/vision/fastbev) | 多相机 3D 检测 | 320×880 | 61.93 | 28.43 |
@@ -267,35 +265,29 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 | zh_CN-huayan-medium | [pipertts](./samples/embodied/pipertts) | 语音合成（声码器） | 1×192×1×4 | 220.47 次/秒 | 183.09 次/秒 |
 | zh_CN-huayan-x_low | [pipertts](./samples/embodied/pipertts) | 语音合成（声码器） | 1×96×1×4 | 246.07 次/秒 | 208.18 次/秒 |
 | zh_CN-xiao_ya-medium | [pipertts](./samples/embodied/pipertts) | 语音合成（声码器） | 1×192×1×4 | 220.40 次/秒 | 183.00 次/秒 |
-| smolvla-base | [smolvla](./samples/embodied/smolvla) | 具身/运控策略 | 1×768×32×32 | 0.87 组/秒 | 1.17 组/秒 |
+| smolvla-base | [smolvla](./samples/embodied/smolvla) | 具身/运控策略 | 1×768×32×32 | 0.87 组/秒 | 0.58 组/秒 |
 
 <!-- index:end -->
 
-语音和控制模型按次/秒统计。SmolVLA 每组包含 10 个模型包各一次调用。实际生成一个动作块还需重复调用部分模型包。
+语音和控制模型按次/秒统计。SmolVLA 每组包含 10 个模型包各一次调用。双相机输入、10 步去噪时，每个动作块调用 NPU 39 次。稳态端到端耗时为 NX-5000-D016-M 每块 2.527 秒，NX-3000-D008-M 每块 4.603 秒。
 
 ## 快速开始
 
-以 [YOLOv8](./samples/vision/yolov8) 为例，在装有 Git 和 Git LFS 的开发机上，从总仓根目录获取模型仓库。
+以 [YOLOv8](./samples/vision/yolov8) 为例，在已安装 Git LFS 的开发机上获取独立模型仓库。运行 Python 示例只需这个仓库。
 
 ```bash
 git lfs install
-git clone --branch bstnnx-8.3.1 https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov8.git ../sesamex-nx3-nx5-yolov8
+git clone --branch bstnnx-8.3.1 https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov8.git
+cd sesamex-nx3-nx5-yolov8
+git lfs pull
 ```
 
-将总仓和模型仓库完整复制到目标板同一父目录下，保留文件执行权限。在板端总仓根目录执行以下命令。NX-5000-D016-M 使用 `c1200`，NX-3000-D008-M 使用 `a1000`。Python 示例通过 `PYTHONPATH` 加载总仓中的 `pybsnn_paths.py`。
+将完整的模型仓库复制到目标板，保留文件执行权限。板端需安装 libbsnnrt 0.13.0、匹配的 PyBSNN、NumPy 和 OpenCV。在模型仓库根目录执行以下命令。Python 示例自动识别板型。C++ 示例在 NX-5000-D016-M 上使用 `c1200`，在 NX-3000-D008-M 上使用 `a1000`。
 
 ```bash
+(cd runtime/python && python3 pybsnn_demo.py)
+
 CHIP=c1200
-ZOO_ROOT="$PWD"
-
-# 1. 安装当前平台的 PyBSNN，已配置匹配版本时可跳过安装命令
-bash init_env.sh "$CHIP"
-
-# 2. 进入独立模型仓库，运行 Python 目标检测示例
-cd ../sesamex-nx3-nx5-yolov8
-(cd runtime/python && BST_BENCHMARK_DEVICE="$CHIP" PYTHONPATH="$ZOO_ROOT/utils/py_utils/deploy${PYTHONPATH:+:$PYTHONPATH}" python3 pybsnn_demo.py)
-
-# 3. 使用随模型仓库提供的 C++ 预编译程序
 (cd runtime/cpp && bash run_demo.sh "$CHIP")
 ```
 

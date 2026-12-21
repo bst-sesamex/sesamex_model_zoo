@@ -44,7 +44,7 @@ excluding repeated calls, work between stages and CPU preprocessing and postproc
 
 <!-- index:start -->
 
-Browse 210 variants across 48 model families. Select a Sample for an introduction and a link to its GitHub repository.
+Browse 208 variants across 48 model families. Select a Sample for an introduction and a link to its GitHub repository.
 
 ### Vision
 
@@ -111,13 +111,13 @@ Browse 210 variants across 48 model families. Select a Sample for an introductio
 | edgenext_small | [edgenext](./samples/vision/edgenext) | Image classification | 256×256 | 30.17 | 20.98 |
 | edgenext_x_small | [edgenext](./samples/vision/edgenext) | Image classification | 256×256 | 35.04 | 23.76 |
 | edgenext_xx_small | [edgenext](./samples/vision/edgenext) | Image classification | 256×256 | 44.55 | 29.42 |
-| fastvit_ma36 | [fastvit](./samples/vision/fastvit) | Image classification | 256×256 | 52.95 | 33.27 |
-| fastvit_s12 | [fastvit](./samples/vision/fastvit) | Image classification | 256×256 | 183.95 | 96.35 |
-| fastvit_sa12 | [fastvit](./samples/vision/fastvit) | Image classification | 256×256 | 145.14 | 82.25 |
-| fastvit_sa24 | [fastvit](./samples/vision/fastvit) | Image classification | 256×256 | 89.48 | 55.16 |
-| fastvit_sa36 | [fastvit](./samples/vision/fastvit) | Image classification | 256×256 | 64.70 | 41.51 |
-| fastvit_t8 | [fastvit](./samples/vision/fastvit) | Image classification | 256×256 | 252.62 | 120.90 |
-| fastvit_t12 | [fastvit](./samples/vision/fastvit) | Image classification | 256×256 | 204.80 | 103.34 |
+| fastvit_ma36 | [fastvit](./samples/vision/fastvit) | Image classification (accuracy pending optimization) | 256×256 | 52.95 | 33.27 |
+| fastvit_s12 | [fastvit](./samples/vision/fastvit) | Image classification (accuracy pending optimization) | 256×256 | 183.95 | 96.35 |
+| fastvit_sa12 | [fastvit](./samples/vision/fastvit) | Image classification (accuracy pending optimization) | 256×256 | 145.14 | 82.25 |
+| fastvit_sa24 | [fastvit](./samples/vision/fastvit) | Image classification (accuracy pending optimization) | 256×256 | 89.48 | 55.16 |
+| fastvit_sa36 | [fastvit](./samples/vision/fastvit) | Image classification (accuracy pending optimization) | 256×256 | 64.70 | 41.51 |
+| fastvit_t8 | [fastvit](./samples/vision/fastvit) | Image classification (accuracy pending optimization) | 256×256 | 252.62 | 120.90 |
+| fastvit_t12 | [fastvit](./samples/vision/fastvit) | Image classification (accuracy pending optimization) | 256×256 | 204.80 | 103.34 |
 | googlenet | [googlenet](./samples/vision/googlenet) | Image classification | 224×224 | 777.86 | 651.53 |
 | hgnetv2-b0-cls | [hgnetv2](./samples/vision/hgnetv2) | Image classification | 224×224 | 627.68 | 318.43 |
 | hgnetv2-b1-cls | [hgnetv2](./samples/vision/hgnetv2) | Image classification | 224×224 | 577.15 | 314.02 |
@@ -237,8 +237,6 @@ Browse 210 variants across 48 model families. Select a Sample for an introductio
 | condlanenet-resnet34-lane | [condlanenet](./samples/vision/condlanenet) | Lane detection | 320×800 | 157.29 | 82.14 |
 | condlanenet-resnet101-lane | [condlanenet](./samples/vision/condlanenet) | Lane detection | 320×800 | 43.58 | 28.17 |
 | bevdet_r50 | [bevdet](./samples/vision/bevdet) | Multi-camera 3D detection | 256×704 | 42.12 | 22.87 |
-| bevformer_base | [bevformer](./samples/vision/bevformer) | Multi-camera 3D detection | 480×800 | 7.19 | 4.94 |
-| bevformer_small | [bevformer](./samples/vision/bevformer) | Multi-camera 3D detection | 480×800 | 7.25 | 4.98 |
 | bevformer_tiny | [bevformer](./samples/vision/bevformer) | Multi-camera 3D detection | 480×800 | 6.87 | 5.39 |
 | fastbev_m0 | [fastbev](./samples/vision/fastbev) | Multi-camera 3D detection | 256×704 | 74.14 | 34.49 |
 | fastbev_m1 | [fastbev](./samples/vision/fastbev) | Multi-camera 3D detection | 320×880 | 61.93 | 28.43 |
@@ -269,35 +267,29 @@ Browse 210 variants across 48 model families. Select a Sample for an introductio
 | zh_CN-huayan-medium | [pipertts](./samples/embodied/pipertts) | Text-to-speech (vocoder) | 1×192×1×4 | 220.47 calls/s | 183.09 calls/s |
 | zh_CN-huayan-x_low | [pipertts](./samples/embodied/pipertts) | Text-to-speech (vocoder) | 1×96×1×4 | 246.07 calls/s | 208.18 calls/s |
 | zh_CN-xiao_ya-medium | [pipertts](./samples/embodied/pipertts) | Text-to-speech (vocoder) | 1×192×1×4 | 220.40 calls/s | 183.00 calls/s |
-| smolvla-base | [smolvla](./samples/embodied/smolvla) | Robotic policy | 1×768×32×32 | 0.87 sets/s | 1.17 sets/s |
+| smolvla-base | [smolvla](./samples/embodied/smolvla) | Robotic policy | 1×768×32×32 | 0.87 sets/s | 0.58 sets/s |
 
 <!-- index:end -->
 
-Speech and control rates use calls per second. One SmolVLA set counts each of the ten packages once. Generating an action chunk requires additional calls.
+Speech and control rates use calls per second. One SmolVLA set counts each of the ten packages once. With two cameras and 10 denoising steps, each action chunk takes 39 NPU calls. Steady-state end-to-end latency is 2.527 s per chunk on NX-5000-D016-M and 4.603 s on NX-3000-D008-M.
 
 ## Quick start
 
-For [YOLOv8](./samples/vision/yolov8), run the following commands from the Model Zoo root on a host with Git and Git LFS.
+Clone the [YOLOv8](./samples/vision/yolov8) repository on a host with Git LFS. The Python sample runs directly from that repository.
 
 ```bash
 git lfs install
-git clone --branch bstnnx-8.3.1 https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov8.git ../sesamex-nx3-nx5-yolov8
+git clone --branch bstnnx-8.3.1 https://github.com/bst-sesamex/sesamex-nx3-nx5-yolov8.git
+cd sesamex-nx3-nx5-yolov8
+git lfs pull
 ```
 
-Copy both repositories to the same parent directory on the board, preserving executable permissions. Start in the Model Zoo root on the board. Use `c1200` for NX-5000-D016-M or `a1000` for NX-3000-D008-M. The Python demo loads `pybsnn_paths.py` from the Model Zoo via `PYTHONPATH`.
+Copy the complete model repository to the board, preserving executable permissions. Start at its root with libbsnnrt 0.13.0, matching PyBSNN, NumPy and OpenCV installed. The Python sample detects the board automatically. For C++, use `c1200` on NX-5000-D016-M and `a1000` on NX-3000-D008-M.
 
 ```bash
+(cd runtime/python && python3 pybsnn_demo.py)
+
 CHIP=c1200
-ZOO_ROOT="$PWD"
-
-# 1. Install the matching PyBSNN wheel if needed
-bash init_env.sh "$CHIP"
-
-# 2. Open the model repository and run Python object detection
-cd ../sesamex-nx3-nx5-yolov8
-(cd runtime/python && BST_BENCHMARK_DEVICE="$CHIP" PYTHONPATH="$ZOO_ROOT/utils/py_utils/deploy${PYTHONPATH:+:$PYTHONPATH}" python3 pybsnn_demo.py)
-
-# 3. Run the prebuilt C++ demo from the model repository
 (cd runtime/cpp && bash run_demo.sh "$CHIP")
 ```
 
