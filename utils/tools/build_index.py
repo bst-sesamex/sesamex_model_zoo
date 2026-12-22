@@ -57,6 +57,9 @@ def table(page):
         if not line.startswith("|"):
             continue
         columns = [v.strip() for v in line.strip("|").split("|")]
+        # Three-column end-to-end tables can use the same board and FPS labels.
+        if len(columns) not in (4, 6):
+            continue
         for unit, translated in RATE_UNITS.items():
             label = translated if page.name == PAGES[1] else unit
             if len(columns) == 4:

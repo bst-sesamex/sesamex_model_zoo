@@ -241,9 +241,9 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 | fastbev_m2 | [fastbev](./samples/vision/fastbev) | 多相机 3D 检测 | 256×704 | 50.96 | 24.38 |
 | fastbev_m4 | [fastbev](./samples/vision/fastbev) | 多相机 3D 检测 | 320×880 | 19.53 | 9.77 |
 | fastbev_m5 | [fastbev](./samples/vision/fastbev) | 多相机 3D 检测 | 512×1408 | 14.25 | 7.35 |
-| pointpillars | [pointpillars](./samples/vision/pointpillars) | 激光点云 3D 检测 | 1×10×400×352 | 211.54 | 143.99 |
-| pointpillars_mmdet3d_3class | [pointpillars](./samples/vision/pointpillars) | 激光点云 3D 检测 | 1×64×496×432 | 130.16 | 88.20 |
-| pointpillars_mmdet3d_car | [pointpillars](./samples/vision/pointpillars) | 激光点云 3D 检测 | 1×64×496×432 | 130.18 | 90.11 |
+| pointpillars | [pointpillars](./samples/vision/pointpillars) | 激光点云 3D 检测 | 1×6×400×352 | 211.62 | 144.65 |
+| pointpillars_mmdet3d_3class | [pointpillars](./samples/vision/pointpillars) | 激光点云 3D 检测 | 1×64×496×432 | 134.04 | 89.35 |
+| pointpillars_mmdet3d_car | [pointpillars](./samples/vision/pointpillars) | 激光点云 3D 检测 | 1×64×496×432 | 134.06 | 91.21 |
 | flashocc_m0 | [flashocc](./samples/vision/flashocc) | 3D 占用预测 | 256×704 | 32.72 | 19.27 |
 | flashocc_r50 | [flashocc](./samples/vision/flashocc) | 3D 占用预测 | 256×704 | 22.14 | 11.26 |
 | maptrv2 | [maptrv2](./samples/vision/maptrv2) | 矢量化高精地图构建 | 480×800 | 8.71 | 5.03 |
