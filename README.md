@@ -271,7 +271,24 @@ Browse 208 variants across 48 model families. Select a Sample for an introductio
 
 <!-- index:end -->
 
-Speech and control rates use calls per second. One SmolVLA set counts each of the ten packages once. With two cameras and 10 denoising steps, each action chunk takes 39 NPU calls. Steady-state end-to-end latency is 2.527 s per chunk on NX-5000-D016-M and 4.603 s on NX-3000-D008-M.
+The table counts one 100-frame feature block per SenseVoice-Small call and four frames per Piper TTS vocoder call. One SmolVLA set counts each of the ten packages once. With two cameras and 10 denoising steps, each action chunk takes 39 NPU calls. Steady-state end-to-end latency is 2.527 s per chunk on NX-5000-D016-M and 4.603 s on NX-3000-D008-M.
+
+### End-to-end speech performance
+
+Timings use a resident model and report the median of three runs after one warm-up. SenseVoice-Small reads `zh.wav` and returns text. Piper TTS converts the default sentence to a waveform. Real-time factor (RTF) is processing time divided by audio duration. Lower is faster.
+
+<!-- speech:start -->
+
+| Model / voice | NX-5000-D016-M | RTF | NX-3000-D008-M | RTF |
+|---|---:|---:|---:|---:|
+| `sensevoice-small` | 1.210 s | 0.215 | 3.298 s | 0.587 |
+| `en_US-lessac-medium` | 0.311 s | 0.135 | 1.077 s | 0.465 |
+| `zh_CN-chaowen-medium` | 0.358 s | 0.121 | 1.245 s | 0.422 |
+| `zh_CN-huayan-medium` | 0.367 s | 0.141 | 1.252 s | 0.475 |
+| `zh_CN-huayan-x_low` | 0.214 s | 0.086 | 0.703 s | 0.281 |
+| `zh_CN-xiao_ya-medium` | 0.389 s | 0.124 | 1.356 s | 0.430 |
+
+<!-- speech:end -->
 
 ## Quick start
 

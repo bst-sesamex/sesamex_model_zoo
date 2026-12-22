@@ -87,12 +87,23 @@ def field(pattern, text, source):
 
 def check_rate(repo, chip, cell, reports):
     paths = re.findall(r"\((benchmarks/[^()]+\.md)\)", cell)
+    policy = repo.name == PREFIX + "smolvla"
+    if policy:
+        # The policy README links its ten reports in the package table.
+        page = (repo / PAGES[0]).read_text(encoding="utf-8")
+        paths = re.findall(rf"\((benchmarks/{chip}/[^()]+/policy\.md)\)", page)
+        require(len(paths) == 10, f"{repo}: expected ten policy reports for {chip}")
     require(paths and len(paths) == len(set(paths)), f"{repo}: invalid links in {cell}")
     latency = Decimal(0)
     for path in paths:
         require(path.startswith(f"benchmarks/{chip}/") and ".." not in Path(path).parts, path)
         f = repo / path
         text = f.read_text(encoding="utf-8")
+        if policy:
+            stage = f.parent.name.split("-")[-2]
+            latency += Decimal(field(rf"Median time per `{re.escape(stage)}` call \| ([\d.]+) ms", text, f))
+            reports.add(f)
+            continue
         require("| Timing status | Completed |" in text and "bsnn_run" in text and
                 "bsnn_wait" in text and "batch 1" in text, f"{f}: check timing method")
         field(r"^\| Date \| ([0-9-]+) ", text, f)
@@ -111,6 +122,10 @@ def check_rate(repo, chip, cell, reports):
 def describe(family, model, en, cn, first_report):
     if len(en) == 6:
         task = (en[1].replace("Object Detection", "Object detection"), cn[1])
+        if family == "smolvla":
+            # Native policy reports contain timings only. Both READMEs specify the input.
+            require(en[2:4] == ["1x768x32x32", "10"], f"{model}: check policy package layout")
+            return task, en[2].replace("x", "×")
         text = first_report.read_text(encoding="utf-8")
         shapes = re.findall(r"^\| input .*? \| (\S+) \|", text, re.M)
         require(en[2] in shapes, f"{first_report}: check input shape {en[2]}")
@@ -159,6 +174,9 @@ def collect(repo, reports):
                 f"{repo}/{model}: input differs by platform")
         require(task[1] in TASKS, f"{repo}: unknown task {task}")
         require((unit == "FPS") == (task[1] not in TASKS[-3:]), f"{repo}: check rate unit")
+        # Older published BEVFormer READMEs also list two retired variants.
+        if family == "bevformer" and model in ("bevformer_small", "bevformer_base"):
+            continue
         yield dict(model=model, family=family, task=task[0], task_cn=task[1], input=shape,
                    nx3_parts=len(a), nx5_parts=len(c), nx3_rate=nx3, nx5_rate=nx5, unit=unit,
                    repository=url, source=f"{url}/blob/{commit}/README.md?plain=1#L{line}")
@@ -238,8 +256,40 @@ def render(rows, samples, cn):
                     "sets/s": " 组/秒" if cn else " sets/s"}[r["unit"]]
             link = f"[{family}](./{samples[family]})"
             shape = r["input"].replace(" pts", " 点") if cn else r["input"]
-            cells = [model, link, r["task_cn" if cn else "task"], shape,
+            task = r["task_cn" if cn else "task"]
+            if family == "fastvit":
+                task += "（精度待优化）" if cn else " (accuracy pending optimization)"
+            cells = [model, link, task, shape,
                      r["nx5_rate"] + unit, r["nx3_rate"] + unit]
+            lines.append("| " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def speech_timings(page):
+    """Read resident latency and real-time factor, separate from NPU package rates."""
+    timings = {}
+    for line in page.read_text(encoding="utf-8").splitlines():
+        cells = [v.strip(" `") for v in line.strip("|").split("|")]
+        if cells[0] not in (NX3, NX5) or not re.fullmatch(r"\d+\.\d+", cells[-1]):
+            continue
+        require(len(cells) in (4, 5), f"{page}: invalid speech timing row")
+        key = (cells[1] if len(cells) == 5 else "sensevoice-small", cells[0])
+        require(key not in timings and re.fullmatch(r"\d+\.\d+ s", cells[-2]), f"{page}: check {key}")
+        timings[key] = cells[-2:]
+    return timings
+
+
+def speech_table(source, rows, cn):
+    lines = [f"| {'模型 / 音色' if cn else 'Model / voice'} | {NX5} | RTF | {NX3} | RTF |",
+             "|---|---:|---:|---:|---:|"]
+    for family in ("sensevoice", "pipertts"):
+        repo = source / (PREFIX + family)
+        en, zh = (speech_timings(repo / page) for page in PAGES)
+        models = [row["model"] for row in rows if row["family"] == family]
+        expected = {(model, board) for model in models for board in (NX3, NX5)}
+        require(en == zh and en.keys() == expected, f"{repo}: check bilingual speech timings")
+        for model in models:
+            cells = [f"`{model}`", *en[model, NX5], *en[model, NX3]]
             lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -265,11 +315,13 @@ def main():
     outputs = {MANIFESTS / "benchmarks.csv": export_csv(rows), MANIFESTS / "models.yaml": manifest}
     for name in PAGES:
         path = ROOT / name
-        start, end = "<!-- index:start -->", "<!-- index:end -->"
         text = path.read_text(encoding="utf-8")
-        require(text.count(start) == text.count(end) == 1 and text.index(start) < text.index(end), path)
-        content = render(rows, samples, name == PAGES[1])
-        outputs[path] = text.split(start)[0] + start + "\n\n" + content + "\n\n" + end + text.split(end)[1]
+        cn = name == PAGES[1]
+        for key, content in (("index", render(rows, samples, cn)), ("speech", speech_table(args.source, rows, cn))):
+            start, end = f"<!-- {key}:start -->", f"<!-- {key}:end -->"
+            require(text.count(start) == text.count(end) == 1 and text.index(start) < text.index(end), path)
+            text = text.split(start)[0] + start + "\n\n" + content + "\n\n" + end + text.split(end)[1]
+        outputs[path] = text
     for path, data in outputs.items():
         if args.check:
             require(path.read_bytes() == data.encode(), f"Out of date: {path.name}")

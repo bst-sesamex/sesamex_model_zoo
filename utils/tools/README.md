@@ -13,4 +13,6 @@ git diff -- README.md README_cn.md docs/manifests/
 
 The script replaces the section between the two index comments in each README and writes one CSV row per repository and model ID. The numeric columns `nx3_rate` and `nx5_rate` correspond to NX-3000-D008-M and NX-5000-D016-M, respectively. Filter by `unit` before sorting. The `source` link pins the English README to the source commit, while the Sample column links to a local introduction. Each sample README links to its GitHub repository and release branch. The script also updates `docs/manifests/models.yaml`.
 
+The separate speech table uses resident latency and real-time factor from the bilingual Piper TTS and SenseVoice-Small READMEs. Each voice or model needs one entry per board. The CSV retains the standalone NPU rates.
+
 The generator checks the two language tables, package counts, chip paths, timing status and rate calculations. A shared package may contribute to multiple models, as in DINOv3. The report count uses distinct paths. If a repository changes its table format, input layout or rate definition, review its benchmark method and update `build_index.py` before regenerating.
