@@ -56,6 +56,8 @@ models:
     repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-openstereo2
   - sample: samples/vision/pointpillars
     repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-pointpillars
+  - sample: samples/vision/ppocrv6_small
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-ppocrv6_small
   - sample: samples/vision/reid
     repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-reid
   - sample: samples/vision/repghost

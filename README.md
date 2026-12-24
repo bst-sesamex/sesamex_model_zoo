@@ -44,7 +44,7 @@ excluding repeated calls, work between stages and CPU preprocessing and postproc
 
 <!-- index:start -->
 
-Browse 208 variants across 48 model families. Select a Sample for an introduction and a link to its GitHub repository.
+Browse 210 variants across 49 model families. Select a Sample for an introduction and a link to its GitHub repository.
 
 ### Vision
 
@@ -221,7 +221,7 @@ Browse 208 variants across 48 model families. Select a Sample for an introductio
 | yolo26m-depth | [yolo26](./samples/vision/yolo26) | Depth estimation | 640×640 | 22.38 | 13.51 |
 | yolo26l-depth | [yolo26](./samples/vision/yolo26) | Depth estimation | 640×640 | 17.32 | 10.20 |
 | yolo26x-depth | [yolo26](./samples/vision/yolo26) | Depth estimation | 640×640 | 12.33 | 7.70 |
-| LightStereo (OpenStereo-2) | [openstereo2](./samples/vision/openstereo2) | Stereo matching | 544×960 | 13.76 | 5.49 |
+| LightStereo (OpenStereo-2) | [openstereo2](./samples/vision/openstereo2) | Stereo matching | 544×960 | 13.77 | 5.35 |
 | dinov3-convnext-tiny | [dinov3](./samples/vision/dinov3) | Visual feature extraction | 224×224 | 29.32 | 20.16 |
 | dinov3-vits16 | [dinov3](./samples/vision/dinov3) | Visual feature extraction | 224×224 | 15.96 | 12.15 |
 | dinov3-vits16-tokens | [dinov3](./samples/vision/dinov3) | Visual feature extraction | 224×224 | 15.97 | 12.16 |
@@ -236,6 +236,8 @@ Browse 208 variants across 48 model families. Select a Sample for an introductio
 | condlanenet-resnet18-lane | [condlanenet](./samples/vision/condlanenet) | Lane detection | 320×800 | 255.42 | 132.45 |
 | condlanenet-resnet34-lane | [condlanenet](./samples/vision/condlanenet) | Lane detection | 320×800 | 157.29 | 82.14 |
 | condlanenet-resnet101-lane | [condlanenet](./samples/vision/condlanenet) | Lane detection | 320×800 | 43.58 | 28.17 |
+| ppocrv6_small_det | [ppocrv6_small](./samples/vision/ppocrv6_small) | Text detection | 640×640 | 72.62 | 30.62 |
+| ppocrv6_small_rec | [ppocrv6_small](./samples/vision/ppocrv6_small) | Text recognition | 48×320 | 195.14 | 135.56 |
 | bevdet_r50 | [bevdet](./samples/vision/bevdet) | Multi-camera 3D detection | 256×704 | 42.12 | 22.87 |
 | bevformer_tiny | [bevformer](./samples/vision/bevformer) | Multi-camera 3D detection | 480×800 | 6.87 | 5.39 |
 | fastbev_m0 | [fastbev](./samples/vision/fastbev) | Multi-camera 3D detection | 256×704 | 74.14 | 34.49 |

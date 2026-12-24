@@ -19,7 +19,7 @@ NX5 = "NX-5000-D016-M"
 RATE_UNITS = {"FPS": "FPS", "calls/s": "次/秒", "sets/s": "组/秒"}
 TASKS = [
     "目标检测", "旋转框检测", "图像分类", "实例分割", "语义分割", "交互式分割", "姿态估计", "人脸关键点",
-    "深度估计", "立体匹配", "视觉特征提取", "局部特征提取", "特征匹配", "行人重识别", "车道线检测",
+    "深度估计", "立体匹配", "视觉特征提取", "局部特征提取", "特征匹配", "行人重识别", "车道线检测", "文本检测", "文本识别",
     "多相机 3D 检测", "激光点云 3D 检测", "3D 占用预测", "矢量化高精地图构建",
     "语音识别（编码器）", "语音合成（声码器）", "具身/运控策略",
 ]
@@ -36,6 +36,11 @@ TASK_BY_REPO = {
     "superglue": ("Feature matching", "特征匹配"),
     "superpoint": ("Local features", "局部特征提取"),
     "unet_seg": ("Semantic segmentation", "语义分割"),
+}
+# Repositories whose packages cover different tasks list them per model.
+TASK_BY_MODEL = {
+    "ppocrv6_small_det": ("Text detection", "文本检测"),
+    "ppocrv6_small_rec": ("Text recognition", "文本识别"),
 }
 YOLO_TASKS = {"det": ("Object detection", "目标检测"), "cls": ("Image classification", "图像分类"),
               "seg": ("Instance segmentation", "实例分割"), "pose": ("Pose estimation", "姿态估计")}
@@ -58,7 +63,8 @@ def table(page):
             continue
         columns = [v.strip() for v in line.strip("|").split("|")]
         # Three-column end-to-end tables can use the same board and FPS labels.
-        if len(columns) not in (4, 6):
+        # Five-column tables list model, input and task with one package per platform.
+        if len(columns) not in (4, 5, 6):
             continue
         for unit, translated in RATE_UNITS.items():
             label = translated if page.name == PAGES[1] else unit
@@ -73,7 +79,7 @@ def table(page):
         if not line.startswith("|"):
             break
         cells = [v.strip(" `") for v in line.strip("|").split("|")]
-        require(len(cells) in (4, 6) and cells[0] not in rows, f"{page}:{number}: invalid row")
+        require(len(cells) in (4, 5, 6) and cells[0] not in rows, f"{page}:{number}: invalid row")
         rows[cells[0]] = (number, cells)
     require(rows, f"{page}: empty table")
     return unit, rows
@@ -134,7 +140,9 @@ def describe(family, model, en, cn, first_report):
         if family == "act":
             shape += " + 14D"
         return task, shape
-    if family.startswith("yolo"):
+    if model in TASK_BY_MODEL:
+        task = TASK_BY_MODEL[model]
+    elif family.startswith("yolo"):
         task = YOLO_TASKS[model.split("-", 1)[1] if "-" in model else "det"]
     else:
         task = TASK_BY_REPO[family]
@@ -143,8 +151,11 @@ def describe(family, model, en, cn, first_report):
     if family in ("lightglue", "superglue"):
         return task, "2 × 512 pts"
     text = first_report.read_text(encoding="utf-8")
-    dims = field(r"^\| in 0 \| ([\d ×]+) \| .* \| WHD \|", text, first_report)
-    width, height, channels, batch = dims.split(" × ")
+    m = re.search(r"^\| in 0(?: \(`[^`]+`\))? \| ([\d ×]+) \| .* \| (WHD|DWH) \|", text, re.M)
+    require(m, f"{first_report}: missing input 0 layout")
+    dims = m[1].split(" × ")
+    # WHD lists width, height, channels; DWH lists channels, width, height. Batch is last.
+    width, height, channels, batch = dims if m[2] == "WHD" else (dims[1], dims[2], dims[0], dims[3])
     require(batch == "1" and channels == "3", first_report)
     return task, f"{height}×{width}"
 
@@ -167,8 +178,11 @@ def collect(repo, reports):
         nx3, a = check_rate(repo, "a1000", en[-2], reports)
         nx5, c = check_rate(repo, "c1200", en[-1], reports)
         parts = str(len(a)) if len(a) == len(c) else f"{len(a)} / {len(c)}"
-        require(all(r[-3].split(" (")[0].split("（")[0].strip() == parts for r in (en, cn)),
-                f"{repo}/{model}: check package counts")
+        if len(en) == 5:
+            require(len(a) == len(c) == 1, f"{repo}/{model}: expected one package per platform")
+        else:
+            require(all(r[-3].split(" (")[0].split("（")[0].strip() == parts for r in (en, cn)),
+                    f"{repo}/{model}: check package counts")
         task, shape = describe(family, model, en, cn, repo / a[0])
         require((task, shape) == describe(family, model, en, cn, repo / c[0]),
                 f"{repo}/{model}: input differs by platform")

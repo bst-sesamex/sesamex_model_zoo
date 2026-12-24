@@ -42,7 +42,7 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 
 <!-- index:start -->
 
-共 48 个模型系列、208 个模型规格。点击 Sample 查看简介并进入对应的 GitHub 仓库。
+共 49 个模型系列、210 个模型规格。点击 Sample 查看简介并进入对应的 GitHub 仓库。
 
 ### 视觉类
 
@@ -219,7 +219,7 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 | yolo26m-depth | [yolo26](./samples/vision/yolo26) | 深度估计 | 640×640 | 22.38 | 13.51 |
 | yolo26l-depth | [yolo26](./samples/vision/yolo26) | 深度估计 | 640×640 | 17.32 | 10.20 |
 | yolo26x-depth | [yolo26](./samples/vision/yolo26) | 深度估计 | 640×640 | 12.33 | 7.70 |
-| LightStereo (OpenStereo-2) | [openstereo2](./samples/vision/openstereo2) | 立体匹配 | 544×960 | 13.76 | 5.49 |
+| LightStereo (OpenStereo-2) | [openstereo2](./samples/vision/openstereo2) | 立体匹配 | 544×960 | 13.77 | 5.35 |
 | dinov3-convnext-tiny | [dinov3](./samples/vision/dinov3) | 视觉特征提取 | 224×224 | 29.32 | 20.16 |
 | dinov3-vits16 | [dinov3](./samples/vision/dinov3) | 视觉特征提取 | 224×224 | 15.96 | 12.15 |
 | dinov3-vits16-tokens | [dinov3](./samples/vision/dinov3) | 视觉特征提取 | 224×224 | 15.97 | 12.16 |
@@ -234,6 +234,8 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 | condlanenet-resnet18-lane | [condlanenet](./samples/vision/condlanenet) | 车道线检测 | 320×800 | 255.42 | 132.45 |
 | condlanenet-resnet34-lane | [condlanenet](./samples/vision/condlanenet) | 车道线检测 | 320×800 | 157.29 | 82.14 |
 | condlanenet-resnet101-lane | [condlanenet](./samples/vision/condlanenet) | 车道线检测 | 320×800 | 43.58 | 28.17 |
+| ppocrv6_small_det | [ppocrv6_small](./samples/vision/ppocrv6_small) | 文本检测 | 640×640 | 72.62 | 30.62 |
+| ppocrv6_small_rec | [ppocrv6_small](./samples/vision/ppocrv6_small) | 文本识别 | 48×320 | 195.14 | 135.56 |
 | bevdet_r50 | [bevdet](./samples/vision/bevdet) | 多相机 3D 检测 | 256×704 | 42.12 | 22.87 |
 | bevformer_tiny | [bevformer](./samples/vision/bevformer) | 多相机 3D 检测 | 480×800 | 6.87 | 5.39 |
 | fastbev_m0 | [fastbev](./samples/vision/fastbev) | 多相机 3D 检测 | 256×704 | 74.14 | 34.49 |
