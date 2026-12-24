@@ -38,6 +38,8 @@ models:
     repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-googlenet
   - sample: samples/vision/hgnetv2
     repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-hgnetv2
+  - sample: samples/vision/igev
+    repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-igev
   - sample: samples/vision/landmark
     repository: https://github.com/bst-sesamex/sesamex-nx3-nx5-landmark
   - sample: samples/vision/lightglue

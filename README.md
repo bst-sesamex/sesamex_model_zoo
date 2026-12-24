@@ -44,7 +44,7 @@ excluding repeated calls, work between stages and CPU preprocessing and postproc
 
 <!-- index:start -->
 
-Browse 210 variants across 49 model families. Select a Sample for an introduction and a link to its GitHub repository.
+Browse 211 variants across 50 model families. Select a Sample for an introduction and a link to its GitHub repository.
 
 ### Vision
 
@@ -221,6 +221,7 @@ Browse 210 variants across 49 model families. Select a Sample for an introductio
 | yolo26m-depth | [yolo26](./samples/vision/yolo26) | Depth estimation | 640×640 | 22.38 | 13.51 |
 | yolo26l-depth | [yolo26](./samples/vision/yolo26) | Depth estimation | 640×640 | 17.32 | 10.20 |
 | yolo26x-depth | [yolo26](./samples/vision/yolo26) | Depth estimation | 640×640 | 12.33 | 7.70 |
+| IGEV-Stereo | [igev](./samples/vision/igev) | Stereo matching | 320×736 | 29.36 | 17.92 |
 | LightStereo (OpenStereo-2) | [openstereo2](./samples/vision/openstereo2) | Stereo matching | 544×960 | 13.77 | 5.35 |
 | dinov3-convnext-tiny | [dinov3](./samples/vision/dinov3) | Visual feature extraction | 224×224 | 29.32 | 20.16 |
 | dinov3-vits16 | [dinov3](./samples/vision/dinov3) | Visual feature extraction | 224×224 | 15.96 | 12.15 |

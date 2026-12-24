@@ -28,6 +28,7 @@ TASK_BY_REPO = {
     "depth_anything_v2": ("Depth estimation", "深度估计"),
     "edgesam": ("Promptable segmentation", "交互式分割"),
     "faster_rcnn": ("Object detection", "目标检测"),
+    "igev": ("Stereo matching", "立体匹配"),
     "landmark": ("Facial landmarks", "人脸关键点"),
     "lightglue": ("Feature matching", "特征匹配"),
     "openstereo2": ("Stereo matching", "立体匹配"),
@@ -264,6 +265,8 @@ def render(rows, samples, cn):
                 model += " (SiLU)"
             elif family == "openstereo2":
                 model = "LightStereo (OpenStereo-2)"
+            elif family == "igev":
+                model = "IGEV-Stereo"
             elif family == "landmark":
                 model = {"size56": "MobileNet-GDConv-56", "size224": "MobileNet-GDConv-224"}.get(model, model)
             unit = {"FPS": "", "calls/s": " 次/秒" if cn else " calls/s",

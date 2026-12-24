@@ -42,7 +42,7 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 
 <!-- index:start -->
 
-共 49 个模型系列、210 个模型规格。点击 Sample 查看简介并进入对应的 GitHub 仓库。
+共 50 个模型系列、211 个模型规格。点击 Sample 查看简介并进入对应的 GitHub 仓库。
 
 ### 视觉类
 
@@ -219,6 +219,7 @@ FPS 由 C++ 同步推理耗时折算，仅计 `bsnn_run` 和 `bsnn_wait`。多�
 | yolo26m-depth | [yolo26](./samples/vision/yolo26) | 深度估计 | 640×640 | 22.38 | 13.51 |
 | yolo26l-depth | [yolo26](./samples/vision/yolo26) | 深度估计 | 640×640 | 17.32 | 10.20 |
 | yolo26x-depth | [yolo26](./samples/vision/yolo26) | 深度估计 | 640×640 | 12.33 | 7.70 |
+| IGEV-Stereo | [igev](./samples/vision/igev) | 立体匹配 | 320×736 | 29.36 | 17.92 |
 | LightStereo (OpenStereo-2) | [openstereo2](./samples/vision/openstereo2) | 立体匹配 | 544×960 | 13.77 | 5.35 |
 | dinov3-convnext-tiny | [dinov3](./samples/vision/dinov3) | 视觉特征提取 | 224×224 | 29.32 | 20.16 |
 | dinov3-vits16 | [dinov3](./samples/vision/dinov3) | 视觉特征提取 | 224×224 | 15.96 | 12.15 |
